@@ -38,9 +38,6 @@
 
 <div class="w3-main" style="margin-left:1px">
     <div class="w3-container w3-padding w3-teal">
-        <button class="w3-button w3-ripple w3-xlarge w3-hide-large w3-left" style="margin:6px 8px 0px -16px" onclick="openSidebar()">
-            <svg width="18" height="23"><path d="M0 6L18 6L18 8L0 8Z M0 13L18 13L18 15L0 15Z M0 20L18 20L18 22L0 22Z"></path></svg>
-        </button>
         <h2>التقويم الميلادي و الهجري</h2>
     </div>
 
@@ -162,7 +159,7 @@ Object.defineProperty(HijriDate,'UTC',{value:function(){
     a[0]=parseInt(a[0]);a[1]=i(a[1],0);a[2]=i(a[2],1);a[3]=i(a[3],0);a[4]=i(a[4],0);a[5]=i(a[5],0);a[6]=i(a[6],0);
     t=h.dayCount((a[0]-1)*12+a[1]);t+=a[2]-1;t*=864e5;t+=a[3]*36e5;t+=a[4]*6e4;t+=a[5]*1e3;t+=a[6];t+=h.DIFF;return t
 }});
-HijriDate.monthNames=["مُحَرَّم","صَفَر ","ربيع اول","ربيع ثاني","ججمادى الاولى","جمادى الاخرة ","رَجَب","شَعبان","رَمَضان","شَوّال","ذو القَعدة","ذو الحِجّة"];
+HijriDate.monthNames=["مُحَرَّم","صَفَر ","ربيع اول","ربيع ثاني","جمادى الاولى","جمادى الاخرة ","رَجَب","شَعبان","رَمَضان","شَوّال","ذو القَعدة","ذو الحِجّة"];
 HijriDate.monthShortNames=["مُحَرَّم","صَفَر ","رَبيـ1ـع","رَبيـ2ـع","جُمـ1ـادى","جُمـ2ـادى ","رَجَب","شَعبان","رَمَضان","شَوّال","ذو القَعدة","ذو الحِجّة"];
 HijriDate.weekdayNames=["الاحد","الاثنين","الثلاثاء","الاربعاء","الخميس","الجمعة","السبت"];
 HijriDate.weekdayShortNames=["الاحد","الاثنين","الثلاثاء","الاربعاء","الخميس","الجمعة","السبت"];
@@ -605,7 +602,7 @@ Calendar.language={en:{
     menuItem5:"أغلق",
     eraSuffix:["ميلادي","قبل الميلاد"],
     hEraSuffix:["هجري","قبل الهجرة"],
-    monthNames:["يَنايِر","فِبرايِر","مارِس","أبريل","مايو","يونيو","يوليو","أغُسطُس","سِبْتَمْبِر","أکْتببِر","نوفَمْبِر","ديسَمْبِر"],
+    monthNames:["يَنايِر","فِبرايِر","مارِس","أبريل","مايو","يونيو","يوليو","أغُسطُس","سِبْتَمْبِر","أكتوبر","نوفَمْبِر","ديسَمْبِر"],
     weekdayNames:["الأحَد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
     hMonthNames:["المُحَرَّم","صَفَر ","رَبيـ 1 ـع","رَبيـ 2 ـع","جُمـ 1 ـادى","جُمـ 2 ـادى ","رَجَب","شَعبان","رَمَضان","شَوّال","ذو القَعدة","ذو الحِجّة"]
 }};
@@ -618,49 +615,6 @@ Calendar.language={en:{
 'use strict';
 let cal=new Calendar();
 cal.attachTo(document.getElementById('calendar'));
-
-function openSidebar(){
-    document.getElementById("mySidebar").style.display = "block"
-}
-
-function closeSidebar(){
-    document.getElementById("mySidebar").style.display = "none"
-}
-
-function dropdown(el){
-    if(el.className.indexOf('expanded')==-1){
-        el.className=el.className.replace('collapsed','expanded');
-    }else{
-        el.className=el.className.replace('expanded','collapsed');
-    }
-}
-
-function selectLang(el){
-    el.children[0].checked=true;
-    cal.setLanguage(el.children[0].value)
-}
-
-function setYear(){
-    let el=document.getElementById('valYear');
-    cal.setFullYear(el.value)
-}
-
-function setMonth(){
-    let el=document.getElementById('valMonth');
-    cal.setMonth(el.value)
-}
-
-function setTheme(){
-    let el=document.getElementById('txtTheme');
-    let n=parseInt(el.value);
-    if(!isNaN(n))cal.setTheme(n);
-    else cal.setTheme(el.value)
-}
-
-function setTodayTimeout(){
-    let el=document.getElementById('valTimeout');
-    cal.setTodayTimeout(el.value)
-}
 </script>
 </body>
 </html>
